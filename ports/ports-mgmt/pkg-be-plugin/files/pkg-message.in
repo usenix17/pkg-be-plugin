@@ -1,13 +1,19 @@
 [
 { type: install
   message: <<EOM
-pkg(8) loads only plugins that are explicitly enabled.  To activate
-pkg-be-plugin, add the following line to %%PREFIX%%/etc/pkg.conf:
+pkg(8) only loads plugins that are explicitly enabled.
+
+%%PREFIX%%/etc/pkg.conf should have no comment at the beginning of
+the following line:
+
+	PKG_ENABLE_PLUGINS = true;
+
+For the pkg-be-plugin, the file should include:
 
 	PLUGINS [ "be" ];
 
 The plugin works without a configuration file; all keys have built-in
-defaults.  To customize, edit %%PREFIX%%/etc/pkg/be.conf.
+defaults. To customize, edit %%PREFIX%%/etc/pkg/be.conf.
 
 See pkg-be-plugin(8) for details.
 EOM
